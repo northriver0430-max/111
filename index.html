@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OC人物档案售货机</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- 设置按钮 -->
+    <button id="settings-btn" class="settings-btn" title="设置">
+        ⚙️
+    </button>
+
+    <!-- 配置面板 -->
+    <div id="config-panel" class="config-panel hidden">
+        <div class="config-content">
+            <div class="config-header">
+                <h2>API配置</h2>
+                <button id="close-config" class="close-btn">✕</button>
+            </div>
+            <div class="config-form">
+                <div class="form-group">
+                    <label for="api-url">API地址</label>
+                    <input type="text" id="api-url" placeholder="https://api.example.com/v1/chat/completions">
+                </div>
+                <div class="form-group">
+                    <label for="api-key">API密钥</label>
+                    <input type="password" id="api-key" placeholder="输入你的API密钥">
+                </div>
+                <div class="form-group">
+                    <label for="model-name">模型名称</label>
+                    <input type="text" id="model-name" placeholder="例如: glm-4, gpt-4">
+                </div>
+                <button id="save-config" class="save-btn">保存配置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主界面 -->
+    <div class="container">
+        <div class="vending-machine">
+            <!-- CRT屏幕 -->
+            <div class="crt-screen">
+                <div class="scan-lines"></div>
+                <p id="screen-text" class="screen-text">INSERT INSPIRATION</p>
+            </div>
+
+            <!-- 投币槽（消息输入框） -->
+            <div class="coin-slot">
+                <input 
+                    type="text" 
+                    id="message-input" 
+                    placeholder="输入灵感碎片..." 
+                    class="message-input"
+                >
+            </div>
+
+            <!-- 按钮区域 -->
+            <div class="button-area">
+                <button id="generate-btn" class="generate-btn">
+                    <span>GO</span>
+                </button>
+            </div>
+
+            <!-- 出货口托盘（对话队列框） -->
+            <div class="output-tray">
+                <div id="conversation-list" class="conversation-list">
+                    <!-- 对话记录将在这里显示 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
